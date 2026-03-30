@@ -1,36 +1,79 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Armor – AI Financial Intelligence Platform
 
-## Getting Started
+Armor is an AI-powered financial conversation intelligence platform designed to listen to your voice, understand your financial discussions (in English, Hindi, and Hinglish), and automatically organize them into actionable insights, risk scores, and financial plans.
 
-First, run the development server:
+## 🌟 Key Features
 
+1. **Live Multilingual Transcription**: 
+   - Uses the browser's native Web Speech API to provide free, real-time transcription.
+   - Detects and handles code-mixed languages like Hinglish seamlessly.
+
+2. **AI Entity Extraction**: 
+   - Powered by Gemini 2.0 Flash.
+   - Automatically identifies and categorizes EMI, SIP, Loans, Income, and Expenses.
+   - Determines the "Decision Status" (Decided, Pending, Mentioned) and Parties involved.
+
+3. **Financial Risk Scoring & Snapshots**: 
+   - Dynamically calculates a "Risk Score" based on your debt vs. investment ratio.
+   - Provides a real-time financial snapshot card showing your total outgoings.
+
+4. **Smart Financial Planner**: 
+   - Create FIRE (Financial Independence, Retire Early) plans based on your voice input or manual data entry.
+   - Features automated expense categorization—paste raw bank statements and watch it generate a pie-chart breakdown instantly.
+
+5. **Secure Authentication**: 
+   - Custom JWT-based authentication system with `bcrypt` encrypted passwords.
+
+## 🚀 Getting Started
+
+### Prerequisites
+- Node.js (v18 or higher)
+- A Google Gemini API Key
+
+### 1. Clone the repository
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone <your-repo-link>
+cd armor
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Install dependencies
+```bash
+npm install
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 3. Setup Environment Variables
+Create a `.env.local` file in the root directory and add the following keys (see `.env.example` for reference):
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```env
+GOOGLE_API_KEY="your_gemini_api_key_here"
+JWT_SECRET="any_random_secure_string_here"
+```
 
-## Learn More
+### 4. Run the Development Server
+```bash
+npm run dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+Open [http://localhost:3000](http://localhost:3000) with your browser (Google Chrome is recommended for the Web Speech API). Register a new account to view the dashboard!
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 📂 Project Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `app/dashboard/` - The core application where voice recording and live transcription occurs.
+- `app/planner/` - The FIRE planner and expense categorization modules.
+- `app/api/analyze/` - Route that communicates with Gemini for NLP entity extraction.
+- `lib/store.ts` - Client-side Zustand store managing your session history.
+- `data/users.json` - Local lightweight database holding registered users.
 
-## Deploy on Vercel
+## 🛡️ Privacy & Security
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+For the sake of this hackathon/project build, authentication utilizes local JSON storage with hashed passwords (`bcrypt`). All sensitive user data is ignored from version control using `.gitignore`. Live audio routing handles transcription locally in the client browser, minimizing raw audio data uploads.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🛠️ Built With
+- **Framework:** Next.js 14 (App Router)
+- **Styling:** Tailwind CSS & Framer Motion for rapid, beautiful UI
+- **AI/NLP:** Google Gemini API
+- **State Management:** Zustand
+- **Charts:** Recharts
+
+---
+*Built for the Hackathon!*
